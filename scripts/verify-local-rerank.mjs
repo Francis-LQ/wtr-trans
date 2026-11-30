@@ -42,8 +42,8 @@ try {
   await page.getByRole('button', { name: '运行 Pro 证据重排' }).click();
   const unauthorizedResponse = await unauthorizedPromise;
   await page.getByRole('alert').waitFor();
-  check('错误访问令牌被本地代理以 401 拦截', unauthorizedResponse.status() === 401);
-  check('网页显示安全的鉴权错误提示', (await page.getByRole('alert').textContent()).includes('访问令牌缺失或不正确'));
+  check('错误访问令牌被重排服务以 401 拦截', unauthorizedResponse.status() === 401);
+  check('网页显示安全的鉴权错误提示', /访问令牌缺失或不正确|missing or invalid access token/i.test(await page.getByRole('alert').textContent() || ''));
   check('错误令牌不会写入浏览器持久存储', await page.evaluate(() => {
     const values = [...Object.values(localStorage), ...Object.values(sessionStorage)];
     return !values.some((value) => value.includes('wrong-local-token'));
