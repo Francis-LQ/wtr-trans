@@ -24,7 +24,7 @@ npm run preview -- --host 0.0.0.0 --port 7100
 - 上传 XLSX、CSV、TSV、JSON、JSONL、TBX、TMX、TXT；批量粘贴；识别新增、重复、冲突、变体和疑似新义。
 - WTR 2025 章节 B/C/D、WTR 2026 摘要、WTOTERM、WTO 三语语料库及工具书资源登记。
 - 本地确定性术语规则预检与 AI／CAT 接口契约示例。
-- 本地专业版网页可选调用 Pro 重排序，并回查词条证据、来源和追踪 ID。
+- 本地及远端网页可选调用 Pro 重排序，并回查词条证据、来源和追踪 ID。
 - 桌面与窄屏布局；所有对话框支持关闭按钮、Esc 和背景关闭。
 
 ## 数据与结构
@@ -58,7 +58,7 @@ WTR_API_ACCESS_TOKEN=独立的本机访问令牌
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-启动 `npm run dev`，进入「AI 审校预检」，把 `WTR_API_ACCESS_TOKEN` 复制到「本地访问令牌」并点击「运行 Pro 证据重排」。可以只粘贴令牌值，也可以粘贴完整的 `WTR_API_ACCESS_TOKEN=...` 行；前后空格及成对引号会自动去除。Kimi Work 若重新分配本机预览端口，回环地址端口仍可正常工作。
+启动 `npm run dev`，进入「AI 审校预检」，把 `WTR_API_ACCESS_TOKEN` 复制到「访问令牌」并点击「运行 Pro 证据重排」。可以只粘贴令牌值，也可以粘贴完整的 `WTR_API_ACCESS_TOKEN=...` 行；前后空格及成对引号会自动去除。Kimi Work 若重新分配本机预览端口，回环地址端口仍可正常工作。
 
 安全与数据边界：
 
@@ -67,7 +67,15 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 - 网页仅发送英文原文及候选 ID／文本；中文译文框不上传。来源、页码和证据由本地词条 ID 回连。
 - 代理具备独立 Bearer 鉴权、来源检查、128 KiB 请求上限、每令牌与 IP 20 次／分钟限流、全局并发上限 8 和 45 秒上游超时。
 - 限流为单实例固定窗口；重启后重置，不是跨实例持久化限流。
-- 生产静态构建不包含本地代理；GitHub Pages 公开版会明确显示未启用外部模型。
+- 生产静态构建不包含本机代理；公开版通过单独部署的远端 API 调用重排序。
+
+## 远端网页 Pro 证据重排
+
+公开网页为 https://francis-lq.github.io/wtr-trans/ ，重排序 API 为 `https://2f5zvyhkdc5zq.kimi.site`。
+
+远端 API 的网站密钥通过 Kimi 项目的「设置 → 网站密钥」配置，不进入前端、GitHub 或版本快照。公开网页用户仍需在「AI 审校预检」中输入独立访问令牌；硅基流动密钥不下发到浏览器。
+
+远端服务不使用 Cookie，业务请求使用 Bearer 令牌。托管代理会额外注入宽松 CORS 头，因此不能把托管层 CORS 当作访问控制；令牌保密、应用层来源检查、限流和超时仍是必要边界。
 
 ## 硅基流动重排序命令行工具
 
@@ -123,6 +131,6 @@ npm run verify:rerank:live
 
 - 本原型无服务端数据库、账号或云端持久化；本地审核状态仅保存在当前浏览器 `localStorage`。
 - PDF／DOCX 上传只登记文件，正式上线需接入后台 OCR 和结构解析。
-- 公开静态版只运行本地确定性规则；本地专业版可选 Pro 重排，但尚未连接翻译生成模型。
+- 本地及远端网页均可选 Pro 重排，但尚未连接翻译生成模型。
 - 公开演示地址：https://francis-lq.github.io/wtr-trans/ 。公众版只能使用经批准且权利状态适合公开的子集。
 - 候选、专业复核、本地确认和正式批准必须继续保持为不同状态。

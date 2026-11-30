@@ -35,9 +35,9 @@ try {
   await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForFunction(() => document.querySelector('.result-summary')?.textContent?.includes('767'), undefined, { timeout: 60000 });
   await page.locator('.sidebar .nav-item').filter({ hasText: 'AI 审校预检' }).click();
-  await page.getByLabel('本地访问令牌', { exact: true }).waitFor();
+  await page.getByLabel('访问令牌', { exact: true }).waitFor();
 
-  await page.getByLabel('本地访问令牌', { exact: true }).fill('wrong-local-token');
+  await page.getByLabel('访问令牌', { exact: true }).fill('wrong-local-token');
   const unauthorizedPromise = page.waitForResponse((response) => response.url().endsWith('/api/rerank') && response.status() === 401);
   await page.getByRole('button', { name: '运行 Pro 证据重排' }).click();
   const unauthorizedResponse = await unauthorizedPromise;
@@ -50,7 +50,7 @@ try {
   }));
 
   // Simulate copying the whole assignment line, including surrounding whitespace and quotes.
-  await page.getByLabel('本地访问令牌', { exact: true }).fill(`  WTR_API_ACCESS_TOKEN="${accessToken}"  `);
+  await page.getByLabel('访问令牌', { exact: true }).fill(`  WTR_API_ACCESS_TOKEN="${accessToken}"  `);
   const requestPromise = page.waitForRequest((request) => request.url().endsWith('/api/rerank') && request.method() === 'POST');
   const responsePromise = page.waitForResponse((response) => response.url().endsWith('/api/rerank') && response.status() === 200, { timeout: 60000 });
   await page.getByRole('button', { name: '运行 Pro 证据重排' }).click();

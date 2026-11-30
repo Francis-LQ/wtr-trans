@@ -14,6 +14,8 @@ export interface RerankResponse {
   meta: { tokens: Record<string, number> } | null;
 }
 
+const DEFAULT_REMOTE_API_BASE = 'https://2f5zvyhkdc5zq.kimi.site';
+
 function normalize(value: unknown) {
   return String(value ?? '').toLowerCase().normalize('NFKC').trim();
 }
@@ -67,7 +69,7 @@ export function normalizeLocalAccessToken(value: string) {
   return token;
 }
 
-export async function requestLocalRerank({
+export async function requestRerank({
   query,
   candidates,
   topN = 5,
@@ -80,10 +82,11 @@ export async function requestLocalRerank({
   accessToken: string;
   fetchImpl?: typeof fetch;
 }): Promise<RerankResponse> {
-  if (!import.meta.env.DEV) throw new Error('公开静态版未启用外部模型；请使用本地专业版');
   const normalizedToken = normalizeLocalAccessToken(accessToken);
-  if (!normalizedToken) throw new Error('请填写本地访问令牌');
-  const response = await fetchImpl('/api/rerank', {
+  if (!normalizedToken) throw new Error('请填写访问令牌');
+  const remoteBase = String(import.meta.env.VITE_RERANK_API_URL || DEFAULT_REMOTE_API_BASE).replace(/\/+$/, '');
+  const endpoint = import.meta.env.DEV ? '/api/rerank' : `${remoteBase}/api/rerank`;
+  const response = await fetchImpl(endpoint, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${normalizedToken}`,
@@ -100,7 +103,7 @@ export async function requestLocalRerank({
   try {
     payload = text ? JSON.parse(text) : {};
   } catch {
-    throw new Error(`本地服务返回了非 JSON 响应（HTTP ${response.status}）`);
+    throw new Error(`重排序服务返回了非 JSON 响应（HTTP ${response.status}）`);
   }
   const data = payload as {
     error?: { message?: string };
@@ -114,11 +117,11 @@ export async function requestLocalRerank({
     const retryAfter = response.headers.get('retry-after');
     throw new Error(`${data.error?.message || `重排序失败（HTTP ${response.status}）`}${retryAfter ? `；请在 ${retryAfter} 秒后重试` : ''}`);
   }
-  if (!Array.isArray(data.results)) throw new Error('本地服务响应缺少 results');
+  if (!Array.isArray(data.results)) throw new Error('重排序服务响应缺少 results');
   const results = data.results.map((item) => {
     const result = item as Partial<RerankResult>;
     if (!result.id || !Number.isInteger(result.candidate_index) || typeof result.relevance_score !== 'number') {
-      throw new Error('本地服务返回了无效重排序结果');
+      throw new Error('重排序服务返回了无效结果');
     }
     return result as RerankResult;
   });
