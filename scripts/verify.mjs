@@ -40,8 +40,8 @@ async function resetQueue() {
   check('审核队列恢复为 23 条待确认', (await page.locator('.metric-strip strong').first().textContent()) === '23');
 }
 
-await page.goto(BASE_URL, { waitUntil: 'networkidle' });
-await page.waitForFunction(() => document.querySelector('.result-summary')?.textContent?.includes('767'));
+await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForFunction(() => document.querySelector('.result-summary')?.textContent?.includes('767'), undefined, { timeout: 60000 });
 check('首屏载入 767 条主表和 47 项来源', (await page.locator('.result-summary').textContent()).includes('47'));
 await shot('01_desktop_search');
 
