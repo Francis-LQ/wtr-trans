@@ -46,6 +46,34 @@ npm run verify
 
 当前验证覆盖 28 项检查，包括真实 XLSX 上传、审核状态、下载、剪贴板、窄屏导航、零控制台错误、零未捕获异常及零 HTTP 错误。生产依赖安全审计为 0 个已知漏洞。
 
+## 硅基流动重排序联通测试
+
+该工具先从真实术语 JSON 中本地召回少量候选，再调用 `POST https://api.siliconflow.cn/v1/rerank`，并用返回索引还原词条 ID、版本、页码和来源。它是接口验证工具，不是已完成的向量检索或自动翻译服务。
+
+在本项目目录执行一次（PowerShell）：
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+在本机 `.env.local` 中填写 `SILICONFLOW_API_KEY`，不要把密钥贴到网页、聊天或 GitHub。默认模型为 `BAAI/bge-reranker-v2-m3`，可在该文件中改为账户已开通的 Pro 档位。
+
+```bash
+# 不发送网络请求，仅检查查询、候选和请求结构
+npm run rerank -- --query "duty-free quota-free market access" --dry-run
+
+# 发送真实重排序请求
+npm run rerank -- --query "DFQF"
+
+# 可选：纳入 OCR 历史候选、输出结构化结果
+npm run rerank -- --query "经认证的经营者" --include-legal --json
+
+# 无网络、无密钥的映射与错误处理测试
+npm run test:rerank
+```
+
+`.env.local` 已被 Git 忽略；`.env.example` 只保存空配置和模型名称。公开 GitHub Pages 静态版不读取此密钥，也未增加浏览器端 API 调用。
+
 ## GitHub Pages 发布准备
 
 `.github/workflows/pages.yml` 在推送到 `main` 时只执行构建并保存 `dist` 构件，不自动公开部署。
