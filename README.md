@@ -52,12 +52,17 @@ npm run verify
 
 准备公开时，仓库所有者需先在 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**，然后在 Actions 中手动运行 **Build and optional Pages deployment**，并将 `publish` 设为 `true`。在确认公共检索内容、版权和免责声明前，不应执行该发布步骤。
 
-当前仓库尚未指定开源许可证；接受外部代码贡献前，应由仓库所有者明确添加合适的许可证。
+## 许可与贡献
+
+- 软件代码采用 [MIT License](LICENSE)。
+- 项目原创或已获授权的数据与内容采用 [CC BY 4.0（限定范围）](LICENSE-DATA.md)。
+- 第三方工具书、WTO 资料、OCR 页图及其他来源内容不随本项目重新许可，详见 `LICENSE-DATA.md`。
+- 术语、代码、AI 辅助贡献和验证流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 明确边界
 
 - 本原型无服务端数据库、账号或云端持久化；本地审核状态仅保存在当前浏览器 `localStorage`。
 - PDF／DOCX 上传只登记文件，正式上线需接入后台 OCR 和结构解析。
 - AI 页面只运行本地确定性规则，未连接 AI 模型。
-- 未进行公开发布。公众版只能使用经批准且权利状态适合公开的子集。
+- 公开演示地址：https://francis-lq.github.io/wtr-trans/ 。公众版只能使用经批准且权利状态适合公开的子集。
 - 候选、专业复核、本地确认和正式批准必须继续保持为不同状态。
