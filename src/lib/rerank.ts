@@ -58,6 +58,15 @@ export function createRerankDocument(term: Term) {
   ].filter(Boolean).join('\n');
 }
 
+export function normalizeLocalAccessToken(value: string) {
+  let token = value.trim();
+  if (token.startsWith('WTR_API_ACCESS_TOKEN=')) token = token.slice('WTR_API_ACCESS_TOKEN='.length).trim();
+  if ((token.startsWith('"') && token.endsWith('"')) || (token.startsWith("'") && token.endsWith("'"))) {
+    token = token.slice(1, -1).trim();
+  }
+  return token;
+}
+
 export async function requestLocalRerank({
   query,
   candidates,
@@ -72,10 +81,12 @@ export async function requestLocalRerank({
   fetchImpl?: typeof fetch;
 }): Promise<RerankResponse> {
   if (!import.meta.env.DEV) throw new Error('公开静态版未启用外部模型；请使用本地专业版');
+  const normalizedToken = normalizeLocalAccessToken(accessToken);
+  if (!normalizedToken) throw new Error('请填写本地访问令牌');
   const response = await fetchImpl('/api/rerank', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${accessToken}`,
+      Authorization: `Bearer ${normalizedToken}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({

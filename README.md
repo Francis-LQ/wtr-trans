@@ -58,7 +58,7 @@ WTR_API_ACCESS_TOKEN=独立的本机访问令牌
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-启动 `npm run dev`，进入「AI 审校预检」，把 `WTR_API_ACCESS_TOKEN` 复制到「本地访问令牌」并点击「运行 Pro 证据重排」。Kimi Work 若重新分配本机预览端口，回环地址端口仍可正常工作。
+启动 `npm run dev`，进入「AI 审校预检」，把 `WTR_API_ACCESS_TOKEN` 复制到「本地访问令牌」并点击「运行 Pro 证据重排」。可以只粘贴令牌值，也可以粘贴完整的 `WTR_API_ACCESS_TOKEN=...` 行；前后空格及成对引号会自动去除。Kimi Work 若重新分配本机预览端口，回环地址端口仍可正常工作。
 
 安全与数据边界：
 
