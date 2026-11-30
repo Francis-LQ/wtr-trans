@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "verify": "python scripts/create_test_fixtures.py && node scripts/verify.mjs",
     "rerank": "node --env-file-if-exists=.env.local scripts/siliconflow-rerank.mjs",
-    "test:rerank": "node --test scripts/siliconflow-rerank.test.mjs"
+    "test:rerank": "node --test scripts/siliconflow-rerank.test.mjs server/rerankPlugin.test.mjs",
+    "verify:rerank:live": "node --env-file=.env.local scripts/verify-local-rerank.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
