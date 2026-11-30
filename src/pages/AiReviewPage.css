@@ -1,0 +1,16 @@
+.rerank-section { display: flex; flex-direction: column; gap: 16px; }
+.rerank-section .subsection-heading { margin-bottom: 0; }
+.rerank-section .format-note { margin: 0; }
+.rerank-controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+.rerank-token { flex: 1; min-width: min(100%, 420px); display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 650; }
+.rerank-input { min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--surface-10); color: var(--text-secondary); }
+.rerank-input:focus-within { border-color: var(--brand-60); box-shadow: 0 0 0 2px var(--brand-10); }
+.rerank-input input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text-main); font-size: 14px; }
+.rerank-input input:focus-visible { outline: none; }
+.score-value { color: var(--brand-70); font-variant-numeric: tabular-nums; }
+.trace-details { padding: 12px 14px; background: var(--surface-10); border-radius: 6px; }
+.trace-details summary { cursor: pointer; color: var(--text-main); font-size: 13px; font-weight: 700; }
+.trace-details dl { margin: 12px 0 0; }
+.trace-details dl div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; padding: 5px 0; font-size: 12px; }
+.trace-details dt { color: var(--text-secondary); }
+.trace-details dd { margin: 0; overflow-wrap: anywhere; }

@@ -91,7 +91,7 @@ export default function App() {
           {active === 'review' && <ReviewPage tasks={tasks} setTasks={setTasks} resetTasks={resetTasks} notify={notify} />}
           {active === 'import' && <ImportPage terms={terms} onAddTasks={addTasks} notify={notify} />}
           {active === 'resources' && <ResourcesPage resources={resources} onImport={() => navigate('import')} notify={notify} />}
-          {active === 'ai' && <AiReviewPage terms={terms} notify={notify} />}
+          {active === 'ai' && <AiReviewPage terms={terms} sources={sources} notify={notify} />}
         </>}
         <footer className="app-footer">WTO 贸易术语工作台 · 本地 MVP · 不表示 WTO 官方中文标准</footer>
       </main>
