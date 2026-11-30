@@ -1,0 +1,105 @@
+name: 术语纠错／译名修订
+description: 修正英文、中文、缩略语、专名、来源或时效信息。
+title: "[术语纠错] "
+labels: [bug, documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供可回查的证据。AI 生成内容只能作为候选，不能直接标为批准或官方译名。
+  - type: input
+    id: term_id
+    attributes:
+      label: 现有条目 ID
+      description: 例如 AB0185、LD-E00001；不知道时可留空。
+    validations:
+      required: false
+  - type: input
+    id: abbreviation
+    attributes:
+      label: 缩略语
+      description: 请保留大小写、连字符和点号。
+      placeholder: DFQF
+    validations:
+      required: false
+  - type: textarea
+    id: english_term
+    attributes:
+      label: 英文全称
+      description: 请填写当前条目或来源中的完整英文。
+    validations:
+      required: true
+  - type: textarea
+    id: current_chinese
+    attributes:
+      label: 当前中文
+      description: 填写当前译名；没有中文候选时可写“无”。
+    validations:
+      required: true
+  - type: textarea
+    id: suggested_chinese
+    attributes:
+      label: 建议中文
+      description: 给出建议译法，并说明是否应保留原译为变体。
+    validations:
+      required: true
+  - type: dropdown
+    id: correction_type
+    attributes:
+      label: 纠错类型
+      options:
+        - 英文全称或拼写
+        - 中文译名
+        - 缩略语或大小写
+        - 同名异义／概念关系
+        - 历史／现行状态
+        - 来源、页码或文档号
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据与来源
+      description: 必填。请列来源名称、版本、页码／文档号／URL，并说明权威性和时点。
+      placeholder: |
+        来源名称：
+        版本／年份：
+        页码／文档号：
+        公开 URL：
+        原书或官方原文：
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 使用语境
+      description: 请提供能够说明术语含义的英文或中文上下文。
+    validations:
+      required: true
+  - type: dropdown
+    id: rights
+    attributes:
+      label: 证据公开与权利状态
+      options:
+        - 允许公开引用所提供内容
+        - 只能保留来源链接或必要短引文
+        - 不确定，需要维护者判断
+    validations:
+      required: true
+  - type: textarea
+    id: ai_use
+    attributes:
+      label: AI 使用情况（如适用）
+      description: 说明哪些内容由 AI 生成，以及已完成哪些人工复核。
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已检索现有条目和相关 Issue，未重复提交。
+          required: true
+        - label: 我未在表单中提交密钥、保密文本、整本工具书或无权公开的材料。
+          required: true

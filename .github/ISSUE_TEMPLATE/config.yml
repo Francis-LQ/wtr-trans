@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 贡献指南与许可说明
+    url: https://github.com/Francis-LQ/wtr-trans/blob/main/CONTRIBUTING.md
+    about: 提交前请查看术语证据、验证、AI 辅助和版权要求。
+  - name: 打开公开工作台
+    url: https://francis-lq.github.io/wtr-trans/
+    about: 使用术语检索、证据回查、批量导入和本地审核功能。

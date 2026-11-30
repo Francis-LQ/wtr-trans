@@ -1,0 +1,103 @@
+name: 新增术语／专名
+description: 建议新增术语、缩略语、机构、协定、案件或其他专名。
+title: "[新增术语] "
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        新增条目必须进入候选与审核流程。请提供来源和使用语境，不要只提交一个中文译名。
+  - type: textarea
+    id: english_term
+    attributes:
+      label: 英文名称或全称
+    validations:
+      required: true
+  - type: textarea
+    id: chinese_suggestion
+    attributes:
+      label: 中文建议
+    validations:
+      required: true
+  - type: input
+    id: abbreviation
+    attributes:
+      label: 缩略语及变体
+      description: 可列多个写法，并注明大小写、历史写法和地区差异。
+    validations:
+      required: false
+  - type: input
+    id: domain
+    attributes:
+      label: 领域／所属体系
+      placeholder: 例如贸易救济、原产地、WTO 机构、WTR 2026
+    validations:
+      required: false
+  - type: dropdown
+    id: languages
+    attributes:
+      label: 涉及语种
+      options:
+        - 英中
+        - 英法
+        - 英西
+        - 法西
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: temporal_status
+    attributes:
+      label: 时效状态
+      options:
+        - 当前使用
+        - 历史名称／历史用法
+        - 不确定，需要复核
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 来源与证据
+      description: 必填。请列来源名称、版本、页码／文档号／URL；WTR 条目请注明年份和章节。
+      placeholder: |
+        来源名称：
+        版本／年份／章节：
+        页码／文档号：
+        公开 URL：
+        支持新增该条目的原文：
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 上下文与使用说明
+      description: 提供至少一段可回查语境，并说明与现有近似条目的区别。
+    validations:
+      required: true
+  - type: dropdown
+    id: rights
+    attributes:
+      label: 公开与权利状态
+      options:
+        - 允许公开引用所提供内容
+        - 只能保留来源链接或必要短引文
+        - 不确定，需要维护者判断
+    validations:
+      required: true
+  - type: textarea
+    id: ai_use
+    attributes:
+      label: AI 使用情况（如适用）
+      description: 说明 AI 生成范围及人工复核情况。
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已检索现有条目，确认这不是简单的重复条目。
+          required: true
+        - label: 我理解新增内容需经审核，且未提交无权公开的材料。
+          required: true

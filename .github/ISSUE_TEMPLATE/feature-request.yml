@@ -1,0 +1,81 @@
+name: 功能建议／使用问题
+description: 建议检索、导入、审核、AI 审校、公众版或协作功能，或报告使用障碍。
+title: "[功能建议] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 需要解决的问题
+      description: 请描述具体用户、使用场景和当前障碍，而不只是功能名称。
+      placeholder: 作为……，我在……时需要……，目前……
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 说明希望看到的操作、结果或界面行为。
+    validations:
+      required: true
+  - type: dropdown
+    id: user_group
+    attributes:
+      label: 主要使用者
+      options:
+        - 专业译员
+        - 术语审核员
+        - 公众用户
+        - AI／CAT 工具
+        - 维护者
+        - 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 涉及模块
+      options:
+        - label: 术语检索
+        - label: 证据回查
+        - label: 批量新增／上传
+        - label: 审核队列
+        - label: WTR 年度资源
+        - label: AI 审校
+        - label: 公众版／开放协作
+        - label: 其他
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收条件
+      description: 请给出可以实际验证的完成条件。
+      placeholder: |
+        当……时，用户可以……
+        系统应显示／导出……
+        不应出现……
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已考虑的替代方案
+      description: 可说明现有工作流、其他工具或简化方案。
+    validations:
+      required: false
+  - type: textarea
+    id: technical_notes
+    attributes:
+      label: 技术信息或错误日志（可选）
+      description: 如有错误，请提供浏览器、操作步骤和日志；不要提交密钥或个人信息。
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已检索相关 Issue，并尽可能提供了复现或验证方法。
+          required: true
+        - label: 我理解该建议需经评估，不一定进入当前开发版本。
+          required: true
