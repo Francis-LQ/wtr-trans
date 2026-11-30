@@ -1,1 +1,63 @@
-# wtr-trans
+# WTO 贸易术语工作台（本地 MVP）
+
+面向专业译员的本地优先术语检索、证据回查、批量导入与审核工作台。非 WTO 官方产品，不表示 WTO 官方中文标准。
+
+## 运行
+
+```bash
+npm install
+npm run dev -- --host 0.0.0.0 --port 7100
+```
+
+生产构建与预览：
+
+```bash
+npm run build
+npm run preview -- --host 0.0.0.0 --port 7100
+```
+
+## 已实现
+
+- 检索 767 条缩略语主表，并可选择纳入 4,437 条大辞典 OCR 历史候选。
+- 查看中英文、条目 ID、版本关系、原书页码、证据和来源链接；导出检索结果。
+- 23 条现有签批任务与本地上传任务；支持本地同意、修改、退回、筛选和导出。
+- 上传 XLSX、CSV、TSV、JSON、JSONL、TBX、TMX、TXT；批量粘贴；识别新增、重复、冲突、变体和疑似新义。
+- WTR 2025 章节 B/C/D、WTR 2026 摘要、WTOTERM、WTO 三语语料库及工具书资源登记。
+- 本地确定性术语规则预检与 AI／CAT 接口契约示例。
+- 桌面与窄屏布局；所有对话框支持关闭按钮、Esc 和背景关闭。
+
+## 数据与结构
+
+- `public/data/`：由现有工作簿生成的只读 JSON 数据。
+- `src/pages/`：检索、审核、导入、资源、规则预检页面。
+- `src/components/`：词条证据详情与状态组件。
+- `src/lib/`：数据加载、导入解析、匹配、复制与导出。
+- `scripts/verify.mjs`：真实 Chrome 端到端验证。
+
+## 验证
+
+启动本地服务后运行（会自动生成原创小型测试夹具）：
+
+```bash
+npm run verify
+```
+
+可通过 `CHROME_PATH`、`WTO_BASE_URL`、`WTO_TEST_XLSX` 和 `WTO_TEST_XLSX_ROWS` 指定浏览器、测试地址及可选完整 Excel 测试文件。
+
+当前验证覆盖 28 项检查，包括真实 XLSX 上传、审核状态、下载、剪贴板、窄屏导航、零控制台错误、零未捕获异常及零 HTTP 错误。生产依赖安全审计为 0 个已知漏洞。
+
+## GitHub Pages 发布准备
+
+`.github/workflows/pages.yml` 在推送到 `main` 时只执行构建并保存 `dist` 构件，不自动公开部署。
+
+准备公开时，仓库所有者需先在 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**，然后在 Actions 中手动运行 **Build and optional Pages deployment**，并将 `publish` 设为 `true`。在确认公共检索内容、版权和免责声明前，不应执行该发布步骤。
+
+当前仓库尚未指定开源许可证；接受外部代码贡献前，应由仓库所有者明确添加合适的许可证。
+
+## 明确边界
+
+- 本原型无服务端数据库、账号或云端持久化；本地审核状态仅保存在当前浏览器 `localStorage`。
+- PDF／DOCX 上传只登记文件，正式上线需接入后台 OCR 和结构解析。
+- AI 页面只运行本地确定性规则，未连接 AI 模型。
+- 未进行公开发布。公众版只能使用经批准且权利状态适合公开的子集。
+- 候选、专业复核、本地确认和正式批准必须继续保持为不同状态。
